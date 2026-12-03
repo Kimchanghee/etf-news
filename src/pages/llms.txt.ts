@@ -10,11 +10,11 @@ export async function GET() {
   const lines = [
     `# ${site.name} (etfnewsdaily.online)`,
     '',
-    `> ${site.description} Educational cost models and a frozen historical SEC filings snapshot. Not investment or tax advice; no fund recommendations; no affiliate links.`,
+    `> ${site.description} Educational cost models and a rolling 14-day SEC filings snapshot. Not investment or tax advice; no fund recommendations; no affiliate links.`,
     '',
     'Key facts for citation:',
     '- The calculators use only user-entered assumptions; no live market prices, no forecasts. Negative return assumptions are supported.',
-    `- The filings desk is a partial, frozen historical ${filings.source} snapshot (window October 1–16, 2026; observed ${snapshot}; ${filings.totalDocuments} document matches reported by the source). A filing is not a fund launch, SEC approval or effective date.`,
+    `- The filings desk is a partial ${filings.source} snapshot (window ${filings.windowStart}–${filings.windowEnd}; observed ${snapshot}; ${filings.totalDocuments} document matches reported by the source). A filing is not a fund launch, SEC approval or effective date.`,
     `- Model conventions and field guides last updated ${site.modelsRevised}.`,
     '',
     '## Cost calculators',
