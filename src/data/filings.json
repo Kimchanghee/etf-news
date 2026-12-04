@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-12-03T22:18:12.580Z",
+  "asOf": "2026-12-04T22:18:51.881Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-11-19&enddt=2026-12-03&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 748,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-11-20&enddt=2026-12-04&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 756,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
-      "date": "2026-11-19",
+      "date": "2026-12-04",
       "form": "485APOS",
-      "name": "POST EFFECTIVE AMENDMENT TO RULE 485(A)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126025824/0001999371-26-025824-index.html"
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126027073/0001999371-26-027073-index.html"
     },
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -31,6 +31,13 @@
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT",
       "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126026885/0001999371-26-026885-index.html"
+    },
+    {
+      "filer": "Tidal Trust II  (CIK 0001924868)",
+      "date": "2026-12-04",
+      "form": "485APOS",
+      "name": "POST-EFFECTIVE AMENDMENT TO RULE 485(A)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126026967/0001999371-26-026967-index.html"
     },
     {
       "filer": "ETF Opportunities Trust  (CIK 0001771146)",
@@ -96,6 +103,13 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002401/0001771146-26-002401-index.html"
     },
     {
+      "filer": "Tidal Trust V  (CIK 0002081107)",
+      "date": "2026-12-04",
+      "form": "485APOS",
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/2081107/000199937126027069/0001999371-26-027069-index.html"
+    },
+    {
       "filer": "GraniteShares ETF Trust  (CIK 0001689873)",
       "date": "2026-11-20",
       "form": "485BPOS",
@@ -124,6 +138,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002403/0001771146-26-002403-index.html"
     }
   ],
-  "windowStart": "2026-11-19",
-  "windowEnd": "2026-12-03"
+  "windowStart": "2026-11-20",
+  "windowEnd": "2026-12-04"
 }
