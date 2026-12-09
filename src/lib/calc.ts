@@ -124,3 +124,17 @@ export function leveragedPath(dailyReturns: number[], L: number) {
   const fundReturn = fund - 1;
   return { indexReturn, fundReturn, naive: L * indexReturn, gap: fundReturn - L * indexReturn };
 }
+
+/**
+ * Side-by-side holding cost for two or three funds on identical assumptions (same amount, years, gross return,
+ * contributions). Only the expense ratio differs, so `gapToLowest` is purely the fee effect versus the cheapest
+ * fund entered. Every number comes from feeDrag; expense ratios are user-entered, never looked up.
+ */
+export function compareFunds(base: { initial: number; contribution: number; years: number; r: number }, funds: { label: string; er: number }[]) {
+  const rows = funds.map((f) => {
+    const d = feeDrag({ ...base, er: f.er });
+    return { label: f.label, er: f.er, net: d.net, feesPaid: d.feesPaid, totalCost: d.totalCost, gross: d.gross, yearly: d.rows };
+  });
+  const top = Math.max(...rows.map((x) => x.net));
+  return rows.map((x) => ({ ...x, gapToLowest: top - x.net }));
+}

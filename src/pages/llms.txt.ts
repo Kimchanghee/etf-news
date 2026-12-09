@@ -19,6 +19,7 @@ export async function GET() {
     '',
     '## Cost calculators',
     ...tools.map(([slug, name, q]) => `- [${name}](${site.domain}/tools/${slug}/): ${q}`),
+    `- [Compare ETFs side by side](${site.domain}/compare/): ending value, fees paid and gap to the cheapest of two or three user-entered expense ratios; shareable links and a browser-only saved list (My ETFs).`,
     '',
     '## Field guides',
     ...guides.map((g) => `- [${g.data.question}](${site.domain}/guides/${g.id}/): ${g.data.answer}`),

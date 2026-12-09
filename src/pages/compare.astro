@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { site } from '../site.config';
+import { compareFunds } from '../lib/calc';
+import { DEFAULT_STATE } from '../lib/compare-query';
+const s = DEFAULT_STATE;
+const res = compareFunds({ initial: s.amount, contribution: s.contribution, years: s.years, r: s.r / 100 }, s.funds.map((f) => ({ label: f.label, er: f.er / 100 })));
+const money = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const slots = [0, 1, 2];
+---
+<Layout title="Compare ETF Expense Ratios Side by Side | ETF News Daily" description="Compare two or three ETFs by expense ratio: ending value, fees paid and cost versus the cheapest fund for your amount and years. Save funds and share the link." kind="WebApplication">
+  <h1>Two funds. One bill each.</h1>
+  <p class="lead">Enter the expense ratio printed in each fund’s summary prospectus fee table. The comparison holds everything else equal, so every difference below comes from the annual fee alone.</p>
+  <p class="note">Model conventions last revised <time datetime={site.modelsRevised}>{site.modelsRevised}</time>. No fund data is looked up: labels and expense ratios are what you type. Not a recommendation.</p>
+  <form id="cmp" class="desk" novalidate>
+    <div>
+      <div class="fields">
+        <label>Amount invested<input name="amount" type="number" min="1" max="1000000000" step="any" value={s.amount} required/></label>
+        <label>Whole years held<input name="years" type="number" min="0" max="100" step="1" value={s.years} required/></label>
+        <label>Annual return before costs (%)<input name="r" type="number" min="-99" max="100" step="any" value={s.r} required/></label>
+        <label>Start-of-year contribution<input name="contribution" type="number" min="0" max="1000000000" step="any" value={s.contribution}/></label>
+      </div>
+      <div class="cmp-funds">
+        {slots.map((i) => (
+          <fieldset class="cmp-fund" data-i={i}>
+            <legend>Fund {String.fromCharCode(65 + i)}{i === 2 ? ' (optional)' : ''}</legend>
+            <label>Name or ticker<input name={'label' + i} type="text" maxlength="24" autocomplete="off" value={s.funds[i]?.label ?? ''} placeholder={i === 2 ? 'Leave blank to skip' : ''}/></label>
+            <label>Expense ratio (%)<input name={'er' + i} type="number" min="0" max="20" step="any" value={s.funds[i]?.er ?? ''}/></label>
+            <button type="button" class="ghost rm" data-save={i}>Save to My ETFs</button>
+          </fieldset>
+        ))}
+      </div>
+      <div class="btn-row"><button type="submit">Compare costs</button><button type="button" class="ghost" id="share">Copy share link</button></div>
+      <p class="note" id="msg" role="status" aria-live="polite"></p>
+    </div>
+    <aside class="meter myetfs" aria-labelledby="my-etfs-h">
+      <h2 id="my-etfs-h">My ETFs</h2>
+      <p class="note">Saved only in this browser (local storage). Nothing is sent to us.</p>
+      <ul id="mylist"></ul>
+      <p class="empty" id="myempty">No saved funds yet. Fill in a fund and press “Save to My ETFs”.</p>
+    </aside>
+  </form>
+  <section class="cmp-out" aria-live="polite" id="out">
+    <h2>Result</h2>
+    <p class="summary" id="summary">Example with hypothetical rates: over {s.years} years, {res[0].label} ({s.funds[0].er}%) ends {money(res[1].gapToLowest)} ahead of {res[1].label} ({s.funds[1].er}%) on {money(s.amount)} at an assumed {s.r}% gross return.</p>
+    <table class="ledger stack" id="cmp-table"><thead><tr><th>Fund</th><th>Expense ratio</th><th>Ending value</th><th>Fees paid</th><th>Cost vs zero fees</th><th>Behind lowest-cost</th></tr></thead><tbody>
+      {res.map((x, i) => <tr><td data-label="Fund">{x.label}</td><td data-label="Expense ratio">{s.funds[i].er}%</td><td data-label="Ending value">{money(x.net)}</td><td data-label="Fees paid">{money(x.feesPaid)}</td><td data-label="Cost vs zero fees">{money(x.totalCost)}</td><td data-label="Behind lowest-cost">{money(x.gapToLowest)}</td></tr>)}
+    </tbody></table>
+    <h3>Ending value by year</h3>
+    <table class="ledger stack" id="cmp-years"><thead><tr><th>Year</th>{res.map((x) => <th>{x.label}</th>)}</tr></thead><tbody>
+      {[1, 3, 5, 10].filter((y) => y <= s.years).map((y) => <tr><td data-label="Year">{y}</td>{res.map((x) => <td data-label={x.label}>{money(x.yearly[y - 1].net)}</td>)}</tr>)}
+    </tbody></table>
+    <p class="note">Same gross return for every fund; the expense ratio is deducted at each year end. Spreads, commissions, taxes and tracking difference are not in this view. Results are in the currency units of the amount you enter.</p>
+  </section>
+  <AdSlot pos="mid"/>
+  <section class="hp-pair">
+    <div>
+      <h2>Where to find the number</h2>
+      <p>The expense ratio is the “Total annual fund operating expenses” line in the fee table near the start of a fund’s summary prospectus. If the table shows a fee waiver, use the net figure after the waiver and note when the waiver ends.</p>
+      <p><a href="/guides/reading-prospectus-holdings/">How to read a prospectus fee table →</a></p>
+      <p><a href="/guides/expense-ratio/">What an expense ratio does and does not include →</a></p>
+      <p><a href="/guides/tracking-difference-error/">Why returns can differ by more than the fee →</a></p>
+    </div>
+    <div>
+      <h2>Beyond the annual fee</h2>
+      <p>Two funds with the same expense ratio can still cost different amounts to trade. Add spreads and commissions in the <a href="/tools/total-cost/">total ownership cost model</a>, or compare an ETF with a mutual fund share class in the <a href="/tools/fund-comparison/">ETF vs mutual fund model</a>.</p>
+      <p>Fee changes are filed with the SEC. Recent registration amendments are listed on the <a href="/filings/#this-week">filings desk</a>.</p>
+      <p><a href="/methodology/">Formulas and limitations →</a></p>
+    </div>
+  </section>
+</Layout>
+<script>
+import { compareFunds } from '../lib/calc';
+import { parseCompareQuery, buildCompareQuery, parseWatchlist, upsertSaved, cleanLabel, cleanEr, WATCHLIST_KEY, MAX_FUNDS, type CompareState, type SavedFund } from '../lib/compare-query';
+const form = document.getElementById('cmp') as HTMLFormElement;
+const msg = document.getElementById('msg')!;
+const money = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const input = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const pct = (er: number) => +(er * 100).toFixed(4);
+const today = () => new Date().toISOString().slice(0, 10);
+const load = (): SavedFund[] => { try { return parseWatchlist(localStorage.getItem(WATCHLIST_KEY)); } catch { return []; } };
+const store = (l: SavedFund[]) => { try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(l)); } catch { msg.textContent = 'This browser blocked local storage, so funds cannot be saved.'; } };
+
+function fill(s: CompareState) {
+  input('amount').value = String(s.amount); input('years').value = String(s.years); input('r').value = String(s.r); input('contribution').value = String(s.contribution);
+  for (let i = 0; i < MAX_FUNDS; i++) { input('label' + i).value = s.funds[i]?.label ?? ''; input('er' + i).value = s.funds[i] ? String(s.funds[i].er) : ''; }
+}
+function read(): CompareState | string {
+  const n = (k: string) => Number(input(k).value);
+  const amount = n('amount'), years = n('years'), r = n('r'), contribution = input('contribution').value === '' ? 0 : n('contribution');
+  if (!(amount >= 1 && amount <= 1e9)) return 'Enter an amount between 1 and 1,000,000,000.';
+  if (!(Number.isInteger(years) && years >= 0 && years <= 100)) return 'Enter whole years from 0 to 100.';
+  if (!(r >= -99 && r <= 100)) return 'Enter a return between −99% and 100%.';
+  if (!(contribution >= 0 && contribution <= 1e9)) return 'Enter a contribution of 0 or more.';
+  const funds = [];
+  for (let i = 0; i < MAX_FUNDS; i++) {
+    const label = cleanLabel(input('label' + i).value), raw = input('er' + i).value;
+    if (!label && raw === '') continue;
+    const er = raw === '' ? null : cleanEr(raw);
+    if (!label || er === null) return `Fund ${String.fromCharCode(65 + i)} needs a name (letters, digits, spaces) and an expense ratio from 0% to 20%.`;
+    funds.push({ label, er });
+  }
+  if (funds.length < 2) return 'Enter at least two funds to compare.';
+  return { funds, amount, years, r, contribution };
+}
+function render(s: CompareState) {
+  const res = compareFunds({ initial: s.amount, contribution: s.contribution, years: s.years, r: s.r / 100 }, s.funds.map((f) => ({ label: f.label, er: f.er / 100 })));
+  if (res.some((x) => !Number.isFinite(x.net))) throw Error('Inputs exceed the finite model range.');
+  const sorted = [...res].sort((a, b) => b.net - a.net);
+  const lo = sorted[0], hi = sorted[sorted.length - 1];
+  document.getElementById('summary')!.textContent = lo.gapToLowest === hi.gapToLowest
+    ? `Over ${s.years} years these expense ratios give the same ending value under your assumptions.`
+    : `Over ${s.years} years, ${lo.label} (${pct(lo.er)}%) ends ${money(hi.gapToLowest)} ahead of ${hi.label} (${pct(hi.er)}%) on ${money(s.amount)}${s.contribution ? ' plus ' + money(s.contribution) + ' a year' : ''} at an assumed ${s.r}% gross return.`;
+  (document.querySelector('#cmp-table tbody') as HTMLElement).innerHTML = res.map((x, i) => `<tr><td data-label="Fund">${esc(x.label)}</td><td data-label="Expense ratio">${s.funds[i].er}%</td><td data-label="Ending value">${money(x.net)}</td><td data-label="Fees paid">${money(x.feesPaid)}</td><td data-label="Cost vs zero fees">${money(x.totalCost)}</td><td data-label="Behind lowest-cost">${money(x.gapToLowest)}</td></tr>`).join('');
+  const years = [...new Set([1, 3, 5, 10, 20, 30, s.years].filter((y) => y >= 1 && y <= s.years))].sort((a, b) => a - b);
+  (document.querySelector('#cmp-years thead') as HTMLElement).innerHTML = '<tr><th>Year</th>' + res.map((x) => `<th>${esc(x.label)}</th>`).join('') + '</tr>';
+  (document.querySelector('#cmp-years tbody') as HTMLElement).innerHTML = years.length ? years.map((y) => `<tr><td data-label="Year">${y}</td>${res.map((x) => `<td data-label="${esc(x.label)}">${money(x.yearly[y - 1].net)}</td>`).join('')}</tr>`).join('') : '<tr><td data-label="Year">0</td><td colspan="3">No years held: nothing is deducted.</td></tr>';
+}
+function renderList() {
+  const list = load();
+  const ul = document.getElementById('mylist')!;
+  document.getElementById('myempty')!.hidden = list.length > 0;
+  ul.innerHTML = list.map((f, i) => `<li><span><strong>${esc(f.label)}</strong> · ${f.er}%${f.saved ? ` <small>saved ${f.saved}</small>` : ''}</span><span><button type="button" class="ghost" data-use="${i}">Compare</button> <button type="button" class="ghost" data-del="${i}" aria-label="Remove ${esc(f.label)}">Remove</button></span></li>`).join('');
+}
+function run(push = true) {
+  const s = read();
+  if (typeof s === 'string') { msg.textContent = s; msg.className = 'note error'; return; }
+  try { render(s); msg.textContent = ''; msg.className = 'note'; } catch (e) { msg.textContent = e instanceof Error ? e.message : 'Invalid inputs'; msg.className = 'note error'; return; }
+  if (push) history.replaceState(null, '', location.pathname + buildCompareQuery(s));
+  (window as Window & { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'tool_used', { tool_name: 'compare', funds: s.funds.length });
+}
+form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+document.getElementById('share')!.addEventListener('click', async () => {
+  run();
+  try { await navigator.clipboard.writeText(location.href); msg.textContent = 'Link copied. It opens this exact comparison.'; }
+  catch { msg.textContent = 'Copy this address from the browser bar to share the comparison.'; }
+});
+form.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  if (t.dataset.save !== undefined) {
+    const i = t.dataset.save, label = cleanLabel(input('label' + i).value), er = cleanEr(input('er' + i).value === '' ? null : input('er' + i).value);
+    if (!label || er === null) { msg.textContent = 'Enter a name and an expense ratio before saving.'; return; }
+    store(upsertSaved(load(), { label, er }, today())); renderList(); msg.textContent = `${label} saved to My ETFs in this browser.`;
+  } else if (t.dataset.del !== undefined) {
+    const l = load(); l.splice(Number(t.dataset.del), 1); store(l); renderList();
+  } else if (t.dataset.use !== undefined) {
+    const f = load()[Number(t.dataset.use)]; if (!f) return;
+    let slot = [0, 1, 2].find((i) => input('label' + i).value.trim() === '' || cleanLabel(input('label' + i).value).toLowerCase() === f.label.toLowerCase());
+    if (slot === undefined) slot = 2;
+    input('label' + slot).value = f.label; input('er' + slot).value = String(f.er); run();
+  }
+});
+const initial = new URLSearchParams(location.search);
+if (initial.has('f')) { fill(parseCompareQuery(location.search)); run(false); }
+else if (initial.has('mine')) { const l = load().slice(0, MAX_FUNDS); if (l.length >= 2) { fill({ ...parseCompareQuery(''), funds: l.map(({ label, er }) => ({ label, er })) }); run(); } }
+renderList();
+</script>

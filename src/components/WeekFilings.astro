@@ -1,0 +1,25 @@
+---
+// "New and changed this week": the last 7 days of the committed SEC search snapshot. No fee data is inferred.
+import data from '../data/filings.json';
+import { recentFilings, registrantName, FORM_NOTES } from '../lib/filings-week';
+interface Props { compact?: boolean; headingId?: string }
+const { compact = false, headingId = 'this-week' } = Astro.props;
+const w = recentFilings(data, 7);
+const forms = Object.entries(w.byForm).sort((a, b) => b[1] - a[1]);
+const shown = compact ? w.rows.slice(0, 5) : w.rows;
+---
+<section class="week" aria-labelledby={headingId}>
+  <h2 id={headingId}>New and changed this week</h2>
+  <p class="note">SEC filings dated {w.start} to {w.end} in the latest snapshot ({w.rows.length} of {data.rows.length} retained rows, {w.registrants.length} registrants). A filing is not a launch or an approval.</p>
+  {w.rows.length === 0 ? <p>No retained filings are dated in the last seven days of this window.</p> : (
+    <>
+      <ul class="week-forms">{forms.map(([form, n]) => <li><strong>{n} × {form}</strong> <span>{FORM_NOTES[form] ?? 'Registration-related form; read the filing to see what it covers.'}</span></li>)}</ul>
+      <table class="ledger week-table"><thead><tr><th>Filed</th><th>Registrant</th><th>Form</th></tr></thead><tbody>
+        {shown.map((r) => <tr><td>{r.date}</td><td><a href={r.url}>{registrantName(r.filer)}</a></td><td>{r.form}</td></tr>)}
+      </tbody></table>
+      {compact && w.rows.length > shown.length && <p class="note">{w.rows.length - shown.length} more on the filings desk.</p>}
+    </>
+  )}
+  <p class="note">Fee changes are not identified here: the search data has no fee fields. Open the filing and read its fee table, then put the expense ratio into the <a href="/compare/">ETF cost comparison</a>.</p>
+  {compact && <p><a href="/filings/#this-week">All filings this week →</a></p>}
+</section>
