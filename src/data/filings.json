@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-08T22:35:24.461Z",
+  "asOf": "2026-12-09T22:15:55.030Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-11-24&enddt=2026-12-08&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 582,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-11-25&enddt=2026-12-09&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 474,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -38,20 +38,6 @@
       "form": "485APOS",
       "name": "485APOS",
       "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002411/0001771146-26-002411-index.html"
-    },
-    {
-      "filer": "Tidal Trust III  (CIK 0001722388)",
-      "date": "2026-11-24",
-      "form": "485APOS",
-      "name": "POST-EFFECTIVE AMENDMENT",
-      "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126026223/0001999371-26-026223-index.html"
-    },
-    {
-      "filer": "Tidal Trust III  (CIK 0001722388)",
-      "date": "2026-11-24",
-      "form": "485BPOS",
-      "name": "POST-EFFECTIVE AMENDMENT TO RULE 485(B)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126026182/0001999371-26-026182-index.html"
     },
     {
       "filer": "ETF Opportunities Trust  (CIK 0001771146)",
@@ -103,20 +89,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002403/0001771146-26-002403-index.html"
     },
     {
-      "filer": "Tidal Trust III  (CIK 0001722388)",
-      "date": "2026-11-24",
-      "form": "485BPOS",
-      "name": "POST-EFFECTIVE AMENDMENT",
-      "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126026218/0001999371-26-026218-index.html"
-    },
-    {
-      "filer": "Tidal Trust I  (CIK 0001742912)",
-      "date": "2026-11-24",
-      "form": "485BPOS",
-      "name": "POST-EFFECTIVE AMENDMENT",
-      "url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126026207/0001999371-26-026207-index.html"
-    },
-    {
       "filer": "FundX Investment Trust  (CIK 0001602508)",
       "date": "2026-12-01",
       "form": "485BPOS",
@@ -124,6 +96,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1602508/000089418926032236/0000894189-26-032236-index.html"
     }
   ],
-  "windowStart": "2026-11-24",
-  "windowEnd": "2026-12-08"
+  "windowStart": "2026-11-25",
+  "windowEnd": "2026-12-09"
 }
