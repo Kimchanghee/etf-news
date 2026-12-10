@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-09T22:15:55.030Z",
+  "asOf": "2026-12-10T22:14:56.431Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-11-25&enddt=2026-12-09&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 474,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-11-26&enddt=2026-12-10&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 382,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -94,8 +94,22 @@
       "form": "485BPOS",
       "name": "485BPOS",
       "url": "https://www.sec.gov/Archives/edgar/data/1602508/000089418926032236/0000894189-26-032236-index.html"
+    },
+    {
+      "filer": "Tidal Trust V  (CIK 0002081107)",
+      "date": "2026-12-04",
+      "form": "485BPOS",
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/2081107/000199937126026963/0001999371-26-026963-index.html"
+    },
+    {
+      "filer": "TETON WESTWOOD FUNDS  (CIK 0000796229)",
+      "date": "2026-12-03",
+      "form": "485APOS",
+      "name": "485APOS",
+      "url": "https://www.sec.gov/Archives/edgar/data/796229/000182912626013107/0001829126-26-013107-index.html"
     }
   ],
-  "windowStart": "2026-11-25",
-  "windowEnd": "2026-12-09"
+  "windowStart": "2026-11-26",
+  "windowEnd": "2026-12-10"
 }
