@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AdSlot from '../components/AdSlot.astro';
 import { site } from '../site.config';
 import { compareFunds } from '../lib/calc';
 import { DEFAULT_STATE } from '../lib/compare-query';
@@ -53,7 +52,6 @@ const slots = [0, 1, 2];
     </tbody></table>
     <p class="note">Same gross return for every fund; the expense ratio is deducted at each year end. Spreads, commissions, taxes and tracking difference are not in this view. Results are in the currency units of the amount you enter.</p>
   </section>
-  <AdSlot pos="mid"/>
   <section class="hp-pair">
     <div>
       <h2>Where to find the number</h2>
