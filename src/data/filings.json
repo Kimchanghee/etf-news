@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-15T22:15:59.036Z",
+  "asOf": "2026-12-16T22:16:23.370Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-01&enddt=2026-12-15&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 520,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-02&enddt=2026-12-16&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 548,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -34,13 +34,6 @@
     },
     {
       "filer": "ETF Opportunities Trust  (CIK 0001771146)",
-      "date": "2026-12-01",
-      "form": "485APOS",
-      "name": "485APOS",
-      "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002411/0001771146-26-002411-index.html"
-    },
-    {
-      "filer": "ETF Opportunities Trust  (CIK 0001771146)",
       "date": "2026-12-15",
       "form": "485BPOS",
       "name": "485BPOS",
@@ -61,6 +54,13 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126027674/0001999371-26-027674-index.html"
     },
     {
+      "filer": "Tidal Trust IV  (CIK 0002043390)",
+      "date": "2026-12-16",
+      "form": "485BPOS",
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/2043390/000199937126027755/0001999371-26-027755-index.html"
+    },
+    {
       "filer": "Tidal Trust V  (CIK 0002081107)",
       "date": "2026-12-04",
       "form": "485APOS",
@@ -75,6 +75,13 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2043390/000199937126027606/0001999371-26-027606-index.html"
     },
     {
+      "filer": "AIM ETF Products Trust  (CIK 0001797318)",
+      "date": "2026-12-16",
+      "form": "485APOS",
+      "name": "AIM ETF PRODUCTS TRUST - 485APOS",
+      "url": "https://www.sec.gov/Archives/edgar/data/1797318/000113322826015223/0001133228-26-015223-index.html"
+    },
+    {
       "filer": "Tidal Trust I  (CIK 0001742912)",
       "date": "2026-12-14",
       "form": "485BPOS",
@@ -82,27 +89,13 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126027577/0001999371-26-027577-index.html"
     },
     {
-      "filer": "FundX Investment Trust  (CIK 0001602508)",
-      "date": "2026-12-01",
-      "form": "485BPOS",
-      "name": "485BPOS",
-      "url": "https://www.sec.gov/Archives/edgar/data/1602508/000089418926032236/0000894189-26-032236-index.html"
-    },
-    {
       "filer": "Tidal Trust V  (CIK 0002081107)",
       "date": "2026-12-04",
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT",
       "url": "https://www.sec.gov/Archives/edgar/data/2081107/000199937126026963/0001999371-26-026963-index.html"
-    },
-    {
-      "filer": "TETON WESTWOOD FUNDS  (CIK 0000796229)",
-      "date": "2026-12-03",
-      "form": "485APOS",
-      "name": "485APOS",
-      "url": "https://www.sec.gov/Archives/edgar/data/796229/000182912626013107/0001829126-26-013107-index.html"
     }
   ],
-  "windowStart": "2026-12-01",
-  "windowEnd": "2026-12-15"
+  "windowStart": "2026-12-02",
+  "windowEnd": "2026-12-16"
 }
