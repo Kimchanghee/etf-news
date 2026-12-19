@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-18T22:18:04.549Z",
+  "asOf": "2026-12-19T22:13:30.649Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-04&enddt=2026-12-18&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 669,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-05&enddt=2026-12-19&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 624,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -10,13 +10,6 @@
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT",
       "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126027937/0001999371-26-027937-index.html"
-    },
-    {
-      "filer": "Tidal Trust II  (CIK 0001924868)",
-      "date": "2026-12-04",
-      "form": "485APOS",
-      "name": "POST-EFFECTIVE AMENDMENT",
-      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126027073/0001999371-26-027073-index.html"
     },
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -31,13 +24,6 @@
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT FILED PURSUANT TO SECURITIES ACT RULE 485(B)",
       "url": "https://www.sec.gov/Archives/edgar/data/1655589/000207184426002007/0002071844-26-002007-index.html"
-    },
-    {
-      "filer": "Tidal Trust II  (CIK 0001924868)",
-      "date": "2026-12-04",
-      "form": "485APOS",
-      "name": "POST-EFFECTIVE AMENDMENT TO RULE 485(A)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126026967/0001999371-26-026967-index.html"
     },
     {
       "filer": "ETF Opportunities Trust  (CIK 0001771146)",
@@ -75,13 +61,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2043390/000199937126027755/0001999371-26-027755-index.html"
     },
     {
-      "filer": "Tidal Trust V  (CIK 0002081107)",
-      "date": "2026-12-04",
-      "form": "485APOS",
-      "name": "POST-EFFECTIVE AMENDMENT",
-      "url": "https://www.sec.gov/Archives/edgar/data/2081107/000199937126027069/0001999371-26-027069-index.html"
-    },
-    {
       "filer": "Tidal Trust IV  (CIK 0002043390)",
       "date": "2026-12-15",
       "form": "485BPOS",
@@ -89,6 +68,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2043390/000199937126027606/0001999371-26-027606-index.html"
     }
   ],
-  "windowStart": "2026-12-04",
-  "windowEnd": "2026-12-18"
+  "windowStart": "2026-12-05",
+  "windowEnd": "2026-12-19"
 }
