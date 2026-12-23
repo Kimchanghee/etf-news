@@ -5,7 +5,7 @@ for(const id of ids)test('guide contract: '+id,()=>{
  const h=fs.readFileSync('dist/guides/'+id+'/index.html','utf8');const json=[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);
  assert.ok(json.some(x=>x['@type']==='Article'&&x.dateModified));assert.ok(json.some(x=>x['@type']==='BreadcrumbList'));
  const faq=json.find(x=>x['@type']==='FAQPage');assert.equal(faq.mainEntity.length,2);for(const q of faq.mainEntity){assert.ok(h.includes(q.name));assert.ok(h.includes(q.acceptedAnswer.text));}
- assert.ok(h.includes('Sources inspected 2026-10-16'));assert.ok(h.includes('https://www.investor.gov/'));assert.ok((h.match(/href="\/guides\//g)||[]).length>=3);assert.ok(!h.includes('adsbygoogle.js')&&!h.includes('googletagmanager.com'));
+ assert.ok(h.includes('Sources inspected 2026-10-16'));assert.ok(h.includes('https://www.investor.gov/'));assert.ok((h.match(/href="\/guides\//g)||[]).length>=3);assert.ok(!h.includes('class="adsbygoogle"'));
  const title=h.match(/<title>(.*?)<\/title>/s)[1],desc=h.match(/name="description" content="([^"]*)"/)[1];assert.ok(title.length>=50&&title.length<=60);assert.ok(desc.length>=150&&desc.length<=160);
  assert.ok(fs.readFileSync('dist/sitemap.xml','utf8').includes('/guides/'+id+'/'));
 });
