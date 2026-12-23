@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-22T22:25:48.383Z",
+  "asOf": "2026-12-23T22:18:24.562Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-08&enddt=2026-12-22&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 823,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-09&enddt=2026-12-23&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 958,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -33,13 +33,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126028298/0001999371-26-028298-index.html"
     },
     {
-      "filer": "Franklin Templeton ETF Trust  (CIK 0001655589)",
-      "date": "2026-12-08",
-      "form": "485BPOS",
-      "name": "POST-EFFECTIVE AMENDMENT FILED PURSUANT TO SECURITIES ACT RULE 485(B)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1655589/000207184426002007/0002071844-26-002007-index.html"
-    },
-    {
       "filer": "ETF Opportunities Trust  (CIK 0001771146)",
       "date": "2026-12-15",
       "form": "485BPOS",
@@ -59,15 +52,8 @@
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT",
       "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126028101/0001999371-26-028101-index.html"
-    },
-    {
-      "filer": "ETF Opportunities Trust  (CIK 0001771146)",
-      "date": "2026-12-08",
-      "form": "485APOS",
-      "name": "485APOS",
-      "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002468/0001771146-26-002468-index.html"
     }
   ],
-  "windowStart": "2026-12-08",
-  "windowEnd": "2026-12-22"
+  "windowStart": "2026-12-09",
+  "windowEnd": "2026-12-23"
 }
