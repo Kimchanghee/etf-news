@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-23T22:18:24.562Z",
+  "asOf": "2026-12-24T22:22:24.018Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-09&enddt=2026-12-23&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 958,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-10&enddt=2026-12-24&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 932,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -52,8 +52,22 @@
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT",
       "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126028101/0001999371-26-028101-index.html"
+    },
+    {
+      "filer": "Tidal Trust III  (CIK 0001722388)",
+      "date": "2026-12-15",
+      "form": "485BPOS",
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126027674/0001999371-26-027674-index.html"
+    },
+    {
+      "filer": "Tidal Trust III  (CIK 0001722388)",
+      "date": "2026-12-18",
+      "form": "485APOS",
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126027932/0001999371-26-027932-index.html"
     }
   ],
-  "windowStart": "2026-12-09",
-  "windowEnd": "2026-12-23"
+  "windowStart": "2026-12-10",
+  "windowEnd": "2026-12-24"
 }
