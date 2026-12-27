@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-26T22:18:08.767Z",
+  "asOf": "2026-12-27T22:18:24.484Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-12&enddt=2026-12-26&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-13&enddt=2026-12-27&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
   "totalDocuments": 811,
   "rows": [
     {
@@ -82,6 +82,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002614/0001771146-26-002614-index.html"
     }
   ],
-  "windowStart": "2026-12-12",
-  "windowEnd": "2026-12-26"
+  "windowStart": "2026-12-13",
+  "windowEnd": "2026-12-27"
 }
