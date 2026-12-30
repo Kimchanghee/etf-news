@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-29T22:18:53.466Z",
+  "asOf": "2026-12-30T22:21:53.083Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-15&enddt=2026-12-29&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 1116,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-16&enddt=2026-12-30&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 1089,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -27,17 +27,17 @@
     },
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
-      "date": "2026-12-16",
-      "form": "485BPOS",
-      "name": "POST-EFFECTIVE AMENDMENT",
-      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126027779/0001999371-26-027779-index.html"
-    },
-    {
-      "filer": "Tidal Trust II  (CIK 0001924868)",
       "date": "2026-12-22",
       "form": "485BPOS",
       "name": "POST-EFFECTIVE AMENDMENT",
       "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126028298/0001999371-26-028298-index.html"
+    },
+    {
+      "filer": "Tidal Trust II  (CIK 0001924868)",
+      "date": "2026-12-16",
+      "form": "485BPOS",
+      "name": "POST-EFFECTIVE AMENDMENT",
+      "url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126027779/0001999371-26-027779-index.html"
     },
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -48,10 +48,10 @@
     },
     {
       "filer": "ETF Opportunities Trust  (CIK 0001771146)",
-      "date": "2026-12-15",
+      "date": "2026-12-30",
       "form": "485BPOS",
       "name": "485BPOS",
-      "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002524/0001771146-26-002524-index.html"
+      "url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002640/0001771146-26-002640-index.html"
     },
     {
       "filer": "VanEck ETF Trust  (CIK 0001137360)",
@@ -68,6 +68,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126028101/0001999371-26-028101-index.html"
     }
   ],
-  "windowStart": "2026-12-15",
-  "windowEnd": "2026-12-29"
+  "windowStart": "2026-12-16",
+  "windowEnd": "2026-12-30"
 }
