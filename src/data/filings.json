@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-31T22:23:16.379Z",
+  "asOf": "2027-01-01T22:15:12.892Z",
   "source": "SEC EDGAR full-text search",
-  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-17&enddt=2026-12-31&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
-  "totalDocuments": 1066,
+  "sourceUrl": "https://efts.sec.gov/LATEST/search-index?q=ETF&dateRange=custom&startdt=2026-12-18&enddt=2027-01-01&forms=485APOS%2C485BPOS%2CN-1A%2CS-1",
+  "totalDocuments": 1031,
   "rows": [
     {
       "filer": "Tidal Trust II  (CIK 0001924868)",
@@ -75,6 +75,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126027932/0001999371-26-027932-index.html"
     }
   ],
-  "windowStart": "2026-12-17",
-  "windowEnd": "2026-12-31"
+  "windowStart": "2026-12-18",
+  "windowEnd": "2027-01-01"
 }
